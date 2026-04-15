@@ -1,0 +1,799 @@
+/* 1. UNIVERSAL SETUP & VARIABLES */
+:root {
+    --brand-red: #FF0000; 
+    --accent: #ff3333;
+    --bg-deep: #000000; /* Pure Black for high contrast */
+    --bg-dark-grey: #0a0a0a; /* For subtle section differentiation */
+    --bg-card: rgba(15, 15, 15, 0.8);
+    --border: rgba(255, 255, 255, 0.233); 
+    --text-main: #ffffff;
+    --text-dim: #888888; /* Standardized grey for body text */
+    --glass: rgba(0, 0, 0, 0.85);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+img, picture, video, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 1.5 GLOBAL ANIMATIONS */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up { animation: fadeInUp 1s cubic-bezier(0.2, 1, 0.3, 1) both; }
+
+/* 2. NAVIGATION BAR */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 120px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav.scrolled {
+    height: 70px;
+    background: rgba(0, 0, 0, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    align-items: center;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 0;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--brand-red);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+nav a:hover::after, nav a.active::after {
+    width: 100%;
+}
+
+nav a.active {
+    color: #fff;
+}
+
+/* DROPDOWN SYSTEM */
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: transparent; /* Acts as a bridge */
+    padding-top: 15px; /* The gap bridge */
+    list-style: none;
+    z-index: 2000;
+}
+
+.nav-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content ul {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    padding: 10px 0;
+    margin: 0;
+    list-style: none;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.dropdown-content li {
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-content a {
+    color: var(--text-dim) !important;
+    font-size: 0.65rem !important;
+    padding: 12px 25px !important;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transition: 0.3s ease;
+    border: none !important;
+    pointer-events: all !important;
+}
+
+.dropdown-content a:hover {
+    color: var(--brand-red) !important;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-logo {
+    height: 45px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-logo-text {
+    font-weight: 950;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: #fff;
+    text-transform: uppercase;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav.scrolled .nav-logo-text {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+.nav-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* 3. HERO & TEXT STYLES */
+.hero {
+    padding: 180px 10% 100px;
+    text-align: left;
+}
+
+.hero-tagline {
+    color: var(--brand-red);
+    letter-spacing: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 5rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin: 0 0 30px 0;
+}
+
+/* 4. COMPETENCIES GRID (New) */
+.competency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 60px 0;
+}
+
+.competency-card {
+    background: var(--bg-dark-grey);
+    padding: 40px;
+    border-top: 3px solid var(--brand-red);
+    transition: 0.4s ease;
+}
+
+.competency-card:hover {
+    background: #111;
+    transform: translateY(-5px);
+}
+
+.competency-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+/* 5. STATS SECTION */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding: 80px 10%;
+    background: var(--bg-dark-grey);
+}
+
+.stat-box h2 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.stat-box p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--brand-red);
+    font-weight: 700;
+}
+
+/* 6. RESPONSIVE DESIGN & MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    nav {
+        flex-direction: column !important;
+        position: relative !important;
+        padding: 20px 5% !important;
+        height: auto !important;
+    }
+
+    .nav-links {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+        width: 100% !important;
+        margin-top: 20px !important;
+    }
+
+    .nav-dropdown .dropdown-content {
+        position: static !important;
+        display: none;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+
+    .nav-dropdown:hover .dropdown-content {
+        display: block !important;
+    }
+
+    .dropdown-content ul {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    .dropdown-content a {
+        text-align: center !important;
+        padding: 10px !important;
+    }
+
+    /* GRID & LAYOUT COLLAPSE */
+    .stats-container, 
+    .competency-grid, 
+    .tech-strip, 
+    .product-grid, 
+    .grid-container,
+    .process-container,
+    .gallery-row {
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 40px 5% !important;
+        gap: 30px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    nav {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 20px 5% !important;
+        height: auto !important;
+    }
+
+    .nav-links {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: auto !important;
+        margin-top: 0 !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    nav a {
+        width: auto !important;
+        text-align: center !important;
+        padding: 12px 10px !important;
+    }
+
+    .dropdown-content {
+        position: static !important;
+        display: none !important;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+
+    .nav-dropdown:hover .dropdown-content {
+        display: block !important;
+    }
+
+    .dropdown-content ul {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    .dropdown-content a {
+        text-align: center !important;
+        padding: 10px !important;
+    }
+
+    .product-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    /* TYPOGRAPHY SCALING */
+    h1 {
+        font-size: 2.5rem !important;
+        letter-spacing: -1px !important;
+    }
+
+    h2 {
+        font-size: 2rem !important;
+    }
+
+    .hero {
+        padding: 60px 5% 40px !important;
+        text-align: center !important;
+    }
+
+    .product-img-container, 
+    .img-wrapper, 
+    .step img,
+    .modal-img-container img,
+    .product-card img,
+    img {
+        height: auto !important;
+        width: 100% !important;
+    }
+
+    .section-padding {
+        padding: 40px 5% !important;
+    }
+
+    .product-card {
+        padding: 25px !important;
+    }
+
+    .btn-primary {
+        width: 100% !important;
+        padding: 18px 24px !important;
+    }
+}
+
+/* 7. GLOBAL PRODUCT STYLES (FOOTWEAR/WORKWEAR) */
+.product-card {
+    background: #050505;
+    border: 1px solid var(--border);
+    padding: 40px;
+    text-align: left;
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.product-img-container {
+    height: 300px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    padding: 15px;
+}
+
+.product-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: none !important;
+    transition: 0.3s ease;
+}
+
+.product-card:hover img {
+    filter: brightness(1.1) !important;
+    transform: scale(1.05);
+}
+
+/* 8. UTILITIES & BUTTONS */
+.btn-primary {
+    display: inline-block;
+    background: var(--brand-red);
+    color: #fff;
+    padding: 18px 35px;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #fff;
+    color: #000;
+}
+
+.floating-contact {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--brand-red);
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    text-decoration: none;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+}
+
+.floating-contact:hover {
+    transform: translateY(-8px) scale(1.1);
+    background: #fff;
+    color: #000;
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+}
+
+.floating-contact svg {
+    width: 24px;
+    height: 24px;
+}
+
+@media (max-width: 768px) {
+    .floating-contact {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+    .floating-contact svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* 9. FILTER NAVIGATION */
+.filter-nav {
+    display: flex;
+    gap: 12px;
+    padding: 20px 0;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-dim);
+    padding: 12px 24px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: var(--brand-red);
+    color: #fff;
+    background: rgba(255, 0, 0, 0.05);
+    transform: translateY(-3px);
+}
+
+/* 10. PRODUCT MODAL SYSTEM */
+.product-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 3000;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.product-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #080808;
+    border: 1px solid var(--border);
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    transform: translateY(30px);
+    transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.product-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--brand-red);
+}
+
+.modal-img-container {
+    height: 400px;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #111;
+    padding: 20px;
+}
+
+.modal-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.modal-info h2 {
+    font-size: 2.5rem;
+    margin: 0 0 20px 0;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.modal-info .category {
+    color: var(--brand-red);
+    text-transform: uppercase;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    display: block;
+}
+
+.modal-info .description {
+    color: #888;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.modal-info .specs {
+    border-top: 1px solid #1a1a1a;
+    padding-top: 30px;
+}
+
+.modal-info .specs h4 {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.modal-info .specs ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-info .specs li {
+    font-size: 0.8rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-info .specs li::before {
+    content: '✓';
+    color: var(--brand-red);
+    font-weight: 900;
+}
+
+@media (max-width: 800px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        padding: 40px 30px;
+        gap: 30px;
+    }
+    .modal-img-container {
+        height: 300px;
+    }
+    .modal-info h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* 11. CONTACT FORM STYLES */
+.contact-form-container {
+    flex: 1.2;
+    min-width: 300px;
+    background: rgba(10, 10, 10, 0.5);
+    border: 1px solid var(--border);
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--brand-red);
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--brand-red);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--brand-red);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+textarea.form-input {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background: var(--brand-red);
+    color: #fff;
+    border: none;
+    padding: 20px 40px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+}
+
+@keyframes borderPulse {
+    0% { border-color: rgba(255, 0, 0, 0.1); }
+    50% { border-color: rgba(255, 0, 0, 0.4); }
+    100% { border-color: rgba(255, 0, 0, 0.1); }
+}
+
+.pulse-border {
+    animation: borderPulse 3s infinite ease-in-out;
+}

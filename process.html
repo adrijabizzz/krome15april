@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manufacturing Process | Krome India</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --brand-red: #ff0000;
+        --bg-deep: #050505;
+        --border: #1a1a1a;
+        --text-dim: #888;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg-deep);
+        color: #fff;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* HEADER */
+      .header-section {
+        padding: 180px 10% 80px;
+        border-bottom: 1px solid var(--border);
+      }
+      .header-section span {
+        color: var(--brand-red);
+        font-size: 0.8rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 15px;
+      }
+      .header-section h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1.1;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      /* PROCESS FLOW */
+      .process-container {
+        padding: 100px 10%;
+        max-width: 1200px;
+      }
+      .step {
+        border-left: 2px solid var(--border);
+        padding: 0 0 100px 50px;
+        position: relative;
+      }
+      .step:last-child {
+        border-left: 2px solid transparent;
+      } /* Removes line from last step */
+      .dot {
+        position: absolute;
+        left: -11px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        background: var(--border);
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .step:hover .dot {
+        background: var(--brand-red);
+        box-shadow: 0 0 15px var(--brand-red);
+      }
+
+      .step h3 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin: 0 0 25px 0;
+        letter-spacing: 1px;
+      }
+      .step img {
+        width: 100%;
+        max-width: 900px;
+        height: 360px;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid var(--border);
+        margin-bottom: 25px;
+        display: block;
+      }
+      .step:hover img {
+        filter: grayscale(0%);
+        border-color: var(--brand-red);
+        transform: scale(1.02);
+      }
+      .step p {
+        color: var(--text-dim);
+        line-height: 1.8;
+        font-size: 1.1rem;
+        max-width: 850px;
+      }
+
+      footer {
+        padding: 80px 10%;
+        border-top: 1px solid var(--border);
+        text-align: center;
+      }
+
+      @media (max-width: 1024px) {
+        .header-section {
+          padding: 180px 8% 80px;
+        }
+        .process-container {
+          padding: 100px 8%;
+        }
+        .step {
+          padding: 0 0 70px 40px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-section {
+          padding: 120px 5% 60px;
+        }
+        .process-container {
+          padding: 60px 5%;
+        }
+        .step {
+          border-left: 2px solid var(--border);
+          padding: 0 0 60px 30px;
+        }
+        .step img {
+          max-width: 100%;
+          height: 280px;
+          object-fit: cover;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .process-container {
+          padding: 45px 4%;
+        }
+        .step {
+          padding-left: 24px;
+        }
+        footer {
+          padding: 60px 4%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav style="display: flex; align-items: center">
+      <div style="display: flex; align-items: center">
+        <a
+          href="index.html"
+          class="nav-logo-link"
+          style="display: flex; align-items: center; text-decoration: none"
+        >
+          <span
+            style="
+              font-weight: 900;
+              font-size: 1.5rem;
+              letter-spacing: 3px;
+              color: #fff;
+              text-transform: uppercase;
+            "
+            >Krome India</span
+          >
+        </a>
+      </div>
+      <div class="nav-inner">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-dropdown">
+            <a href="products.html">PRODUCTS</a>
+            <div class="dropdown-content">
+              <ul>
+                <li><a href="footwear.html">FOOTWEAR</a></li>
+                <li><a href="workwear.html">WORKWEAR</a></li>
+                <li><a href="gloves.html">GLOVES</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="process.html" class="active">Manufacturing</a></li>
+          <li><a href="quality.html">Quality Control</a></li>
+          <li><a href="certs.html">Certifications</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="header-section">
+      <span>The Technical Workflow</span>
+      <h1>
+        Precision Manufacturing <br /><span style="color: #333"
+          >The 7-Gate Process.</span
+        >
+      </h1>
+    </header>
+
+    <main class="process-container">
+      <div class="step">
+        <div class="dot" style="background: var(--brand-red)"></div>
+        <h3>01. Leather Selection & Inspection</h3>
+        <img src="images/leather_selection.webp" alt="Leather Selection" />
+        <p>
+          Our process begins with the rigorous sourcing of leathers. Every hide
+          is inspected for fiber density and grain consistency to ensure maximum
+          puncture and abrasion resistance.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>02. Cutting</h3>
+        <img src="images/cutting.webp" alt="Cutting" />
+        <p>
+          Components are cut using precision-engineered hydraulic presses. This
+          ensures that every panel of the shoe upper is anatomically correct and
+          optimized for structural integrity.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>03. Component Inspection</h3>
+        <img src="images/component_inspection.webp" alt="Component Inspection" />
+        <p>
+          Before assembly, every individual component—from leather panels to
+          eyelets and steel toe caps—is audited. We verify that every part meets
+          the EN 20344 safety requirements.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>04. Stitching and Assembling</h3>
+        <img src="images/stitching.webp" alt="Assembly" />
+        <p>
+          Cut pieces are stitched to form the shoe upper. This stage integrates
+          critical comfort elements like foam padding and moisture-wicking
+          linings. We use heavy-duty nylon thread for superior seam strength.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>05. Lasting</h3>
+        <img src="images/lasting.webp" alt="Lasting" />
+        <p>
+          The assembled upper is stretched over a technical last. This gives the
+          safety shoe its ergonomic shape, ensuring a secure fit that prevents
+          foot fatigue during 12-hour shifts.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>06. Sole Attachment & PU Pouring</h3>
+        <img src="images/pu_pouring.webp" alt="Sole Attachment & PU Pouring" style="max-width: 100%; height: 450px;" />
+        <p>
+          The outsole is permanently bonded using high-strength adhesives and PU
+          pouring. This step creates a waterproof seal, ensures excellent sole
+          adhesion, and delivers the comfort and durability required for
+          hazardous work environments.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="dot"></div>
+        <h3>07. Final Inspection & Packaging</h3>
+        <img src="images/inspection.webp" alt="Final Inspection & Packaging" />
+        <p>
+          The final quality gate ensures every shoe meets Krome India’s
+          zero-defect policy. Approved pairs are detailed, polished, and packaged in high-grade industrial boxing, ready for global dispatch.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <p
+        style="
+          color: #444;
+          font-size: 0.7rem;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+        "
+      >
+        Krome India &copy; 2026 | Industrial Manufacturing Excellence
+      </p>
+    </footer>
+
+    <a href="contact.html" class="floating-contact" title="Contact Us">
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+        ></path>
+      </svg>
+    </a>
+  </body>
+</html>

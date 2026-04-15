@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | Krome India</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --brand-red: #ff0000;
+        --bg-deep: #000000;
+        --bg-card: #080808;
+        --border: #1a1a1a;
+        --text-main: #ffffff;
+        --text-dim: #8d8d8d;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-deep);
+        color: var(--text-main);
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .cat-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin: 0 25px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: 0.3s;
+      }
+      .cat-link:hover {
+        color: var(--brand-red);
+      }
+
+      /* HERO & FILTER SECTION */
+      .hero {
+        padding: 60px 10% 40px;
+        text-align: left;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        text-transform: uppercase;
+        margin: 0;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .hero h1 span {
+        color: transparent;
+        -webkit-text-stroke: 1px #333;
+      }
+
+      /* Sub-Category Filters (Footwear Specific) */
+      .filter-nav {
+        display: flex;
+        gap: 10px;
+        padding: 0 10% 40px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: #000;
+        border: 1px solid var(--border);
+        color: var(--text-dim);
+        padding: 10px 20px;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: #fff;
+        color: #fff;
+        background: var(--bg-card);
+      }
+
+      /* GRID */
+      .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1px;
+        background-color: var(--border);
+        border-top: 1px solid var(--border);
+      }
+      .product-item {
+        background: var(--bg-deep);
+        padding: 40px;
+        transition: 0.4s ease;
+      }
+      .product-item:hover {
+        background: var(--bg-card);
+      }
+
+      .category-tag {
+        color: var(--brand-red);
+        font-size: 0.6rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .product-name {
+        font-size: 1rem;
+        text-transform: uppercase;
+        margin: 10px 0;
+        font-weight: 700;
+      }
+
+      .img-wrapper {
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 20px 0;
+      }
+      .img-wrapper img {
+        max-width: 85%;
+        max-height: 100%;
+        filter: grayscale(1);
+        transition: 0.4s;
+      }
+      .product-item:hover img {
+        filter: grayscale(0);
+        transform: scale(1.05);
+      }
+
+      /* TECHNICAL STANDARDS MATRIX (From your image) */
+      .standards-section {
+        padding: 80px 10%;
+        background: #050505;
+      }
+      .standards-section h2 {
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+        border-left: 4px solid var(--brand-red);
+        padding-left: 15px;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      .tech-grid {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.65rem;
+      }
+      .tech-grid th,
+      .tech-grid td {
+        border: 1px solid var(--border);
+        padding: 12px;
+        text-align: center;
+      }
+      .tech-grid th {
+        background: #111;
+        color: var(--text-dim);
+        text-transform: uppercase;
+      }
+      .tech-grid .row-label {
+        text-align: left;
+        font-weight: 800;
+        color: #fff;
+      }
+      .tech-grid .active-icon {
+        color: var(--brand-red);
+        font-weight: 900;
+      }
+      .tech-grid .class-break {
+        background: #1a1a1a;
+        text-align: left;
+        padding: 10px 15px;
+        font-weight: 900;
+        color: var(--brand-red);
+      }
+
+      footer {
+        padding: 60px 10%;
+        border-top: 1px solid var(--border);
+        text-align: center;
+      }
+      .footer-text {
+        color: #333;
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .floating-contact {
+        position: fixed;
+        bottom: 10px;
+        right: 30px;
+        background: var(--brand-red);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 1000;
+      }
+
+      .floating-contact:hover {
+        background: #cc0000;
+      }
+
+      .floating-contact svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .industrial-footwear-heading {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-brand">
+        <a href="index.html" class="nav-logo-link">
+          <span class="nav-logo-text">Krome India</span>
+        </a>
+      </div>
+      <div class="nav-inner">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-dropdown">
+            <a href="products.html" class="active">PRODUCTS</a>
+            <div class="dropdown-content">
+              <ul>
+                <li><a href="footwear.html">FOOTWEAR</a></li>
+                <li><a href="workwear.html">WORKWEAR</a></li>
+                <li><a href="gloves.html">GLOVES</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="process.html">Manufacturing</a></li>
+          <li><a href="quality.html">Quality Control</a></li>
+          <li><a href="certs.html">Certifications</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="hero"></div>
+
+    <section class="section-padding" style="padding: 80px 10%">
+      <span
+        class="section-title"
+        style="
+          font-size: 0.7rem;
+          color: var(--brand-red);
+          letter-spacing: 5px;
+          text-transform: uppercase;
+          margin-bottom: 20px;
+          display: block;
+          font-weight: 800;
+        "
+        >Product Lineup</span
+      >
+      <h2
+        style="
+          font-size: 3rem;
+          text-transform: uppercase;
+          margin-bottom: 60px;
+          font-weight: 900;
+          line-height: 1;
+        "
+      >
+        High Performance.
+      </h2>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          gap: 2px;
+          background: var(--border);
+        "
+      >
+        <a
+          href="footwear.html"
+          style="
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            text-decoration: none;
+            transition: 0.4s;
+            border: none;
+          "
+        >
+          <img
+            src="images/pic1.webp"
+            alt="Footwear"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              padding: 40px;
+              box-sizing: border-box;
+              opacity: 0.5;
+              transition: 0.8s;
+              z-index: 1;
+              filter: grayscale(100%);
+            "
+          />
+          <div style="position: relative; z-index: 2; width: 100%; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end;">
+            <h3
+              style="
+                color: var(--brand-red);
+                font-size: 1.8rem;
+                text-transform: uppercase;
+                margin: 0 0 15px 0;
+                font-weight: 800;
+                letter-spacing: 1px;
+                line-height: 1.1;
+              "
+            >
+              Footwear
+            </h3>
+            <p
+              style="
+                color: #ffffff;
+                font-size: 0.75rem;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin: 0;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                align-self: flex-start;
+              "
+            >
+              Collection &rarr;
+            </p>
+          </div>
+        </a>
+        <a
+          href="workwear.html"
+          style="
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            text-decoration: none;
+            transition: 0.4s;
+            border: none;
+          "
+        >
+          <img
+            src="images/w8.webp"
+            alt="Workwear"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              padding: 40px;
+              box-sizing: border-box;
+              opacity: 0.5;
+              transition: 0.8s;
+              z-index: 1;
+              filter: grayscale(100%);
+            "
+          />
+          <div style="position: relative; z-index: 2; width: 100%; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end;">
+            <h3
+              style="
+                color: var(--brand-red);
+                font-size: 1.8rem;
+                text-transform: uppercase;
+                margin: 0 0 15px 0;
+                font-weight: 800;
+                letter-spacing: 1px;
+                line-height: 1.1;
+              "
+            >
+              Workwear
+            </h3>
+            <p
+              style="
+                color: #ffffff;
+                font-size: 0.75rem;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-top: 15px;
+              "
+            >
+              Collection &rarr;
+            </p>
+          </div>
+        </a>
+        <a
+          href="gloves.html"
+          style="
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            text-decoration: none;
+            transition: 0.4s;
+            border: none;
+          "
+        >
+          <img
+            src="images/DSC_0887.webp"
+            alt="Gloves"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              padding: 40px;
+              box-sizing: border-box;
+              opacity: 0.5;
+              transition: 0.8s;
+              z-index: 1;
+              filter: grayscale(100%);
+              transform: rotate(90deg);
+            "
+          />
+          <div style="position: relative; z-index: 2; width: 100%; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end;">
+            <h3
+              style="
+                color: var(--brand-red);
+                font-size: 1.8rem;
+                text-transform: uppercase;
+                margin: 0 0 15px 0;
+                font-weight: 800;
+                letter-spacing: 1px;
+                line-height: 1.1;
+              "
+            >
+              Gloves
+            </h3>
+            <p
+              style="
+                color: #ffffff;
+                font-size: 0.75rem;
+                font-weight: 800;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                margin-top: 15px;
+              "
+            >
+              Collection &rarr;
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid-container" id="footwear"></section>
+
+    <section class="standards-section">
+      <h2>Technical Classification</h2>
+      <div class="table-wrapper">
+        <table class="tech-grid">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Toe Protection</th>
+              <th>Slip Resistant</th>
+              <th>Closed Heel</th>
+              <th>Antistatic</th>
+              <th>Oil/Fuel Res.</th>
+              <th>Heel Absorption</th>
+              <th>Water Repel</th>
+              <th>Puncture Res.</th>
+              <th>Cleated Outsole</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="10" class="class-break">
+                CLASS 1 (Leather / Other)
+              </td>
+            </tr>
+            <tr>
+              <td class="row-label">SB</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td class="row-label">S1</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td class="row-label">S3</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+            </tr>
+            <tr>
+              <td colspan="10" class="class-break">
+                CLASS 2 (Rubber / Polymeric)
+              </td>
+            </tr>
+            <tr>
+              <td class="row-label">S5</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+              <td class="active-icon">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer
+      style="
+        background-color: #000;
+        padding: 60px 10%;
+        border-top: 1px solid #1a1a1a;
+        text-align: left;
+      "
+    >
+      <div
+        style="
+          color: #888;
+          font-size: 0.75rem;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+          font-weight: 600;
+          margin: 0;
+        "
+      >
+        Krome India &copy; 2026 | Industrial Manufacturing Excellence
+      </div>
+    </footer>
+
+    <a href="contact.html" class="floating-contact" title="Contact Us">
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+        ></path>
+      </svg>
+    </a>
+
+    <script src="script.js"></script>
+  </body>
+</html>
